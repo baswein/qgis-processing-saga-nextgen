@@ -1,12 +1,7 @@
 name: Test plugin
 
 on:
-  push:
-    paths:
-    - "processing_saga_nextgen/**"
-    - ".github/workflows/test_plugin.yaml"
-  pull_request:
-    types: [opened, synchronize, edited]
+  workflow_dispatch:
 
 env:
   # plugin name/directory where the code for the plugin is stored

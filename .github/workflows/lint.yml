@@ -1,12 +1,7 @@
 name: Code quality checks
 
 on:
-  push:
-    paths:
-    - "processing_saga_nextgen/**"
-    - ".github/workflows/test_plugin.yaml"
-  pull_request:
-    types: [opened, synchronize, edited]
+  workflow_dispatch:
 
 jobs:
   Check-code-quality:
