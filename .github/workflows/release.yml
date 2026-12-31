@@ -75,7 +75,7 @@ jobs:
           mv processing_saga_nextgen.zip "${{ steps.meta.outputs.asset_name }}"
           unzip -l "${{ steps.meta.outputs.asset_name }}" | head -n 30
 
-      - name: Create GitHub Release
+      - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG_NAME: ${{ github.ref_name }}
@@ -83,8 +83,13 @@ jobs:
           ASSET_NAME: ${{ steps.meta.outputs.asset_name }}
         run: |
           NOTES=$(cat release_notes.txt)
-          gh release create "$TAG_NAME" "$ASSET_NAME" \
-            --verify-tag \
-            --title "Version $VERSION" \
-            --notes "$NOTES" \
-            --generate-notes
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            echo "Release $TAG_NAME already exists; uploading asset..."
+            gh release upload "$TAG_NAME" "$ASSET_NAME" --clobber
+          else
+            gh release create "$TAG_NAME" "$ASSET_NAME" \
+              --verify-tag \
+              --title "Version $VERSION" \
+              --notes "$NOTES" \
+              --generate-notes
+          fi
